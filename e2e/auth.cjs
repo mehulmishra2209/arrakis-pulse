@@ -1,0 +1,35 @@
+const { chromium } = require('playwright');
+const fs = require('fs');
+(async () => {
+  const OP = JSON.parse(fs.readFileSync('data/.dev-secrets.json')).operatorToken;
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  const R = []; const ok = (n, c) => { R.push([n, !!c]); console.log((c ? 'PASS ' : 'FAIL ') + n); };
+  const ctl = () => p.evaluate(() => [...document.querySelectorAll('.top-controls button')].map(b => ({ t: b.textContent.trim(), d: b.disabled })));
+  await p.goto('http://127.0.0.1:4111/?intro=0&fx=off'); await p.waitForSelector('.top-clock', { timeout: 30000 });
+  await p.waitForSelector('.banner.info');
+  ok('starts read-only with banner', /Read-only/.test(await p.textContent('.banner.info')));
+  ok('operator controls disabled as viewer', (await ctl()).some(c => c.d));
+  await p.click('.banner-link'); await p.waitForSelector('input[type=password]');
+  await p.fill('input[type=password]', 'wrong-key-wrong-key'); await p.keyboard.press('Enter');
+  await p.waitForSelector('.field-error');
+  ok('wrong key shows error, dialog stays open', /not recognised/.test(await p.textContent('.field-error')) && await p.$('input[type=password]'));
+  await p.fill('input[type=password]', OP); await p.keyboard.press('Enter');
+  await p.waitForFunction(() => !document.querySelector('input[type=password]'), null, { timeout: 10000 });
+  await p.waitForFunction(() => !document.querySelector('.banner.info'), null, { timeout: 5000 }).catch(() => {});
+  ok('banner gone after login', !(await p.$('.banner.info')));
+  ok('operator controls enabled', (await ctl()).some(c => !c.d));
+  for (const k of ['2', '3', '5', '1']) { await p.keyboard.press(k); await p.waitForTimeout(400); }
+  ok('still operator after navigating modules', !(await p.$('.banner.info')) && (await ctl()).some(c => !c.d));
+  const resp = p.waitForResponse(r => r.url().includes('/api/sim/') && r.request().method() === 'POST');
+  await p.evaluate(() => [...document.querySelectorAll('.top-controls button')].find(b => /start|resume|pause/i.test(b.textContent) && !b.disabled)?.click());
+  const r = await resp; ok('real operator POST accepted (' + r.status() + ')', r.status() === 200);
+  await p.reload(); await p.waitForSelector('.top-clock'); await p.waitForTimeout(1500);
+  ok('login persists across reload (tab session)', !(await p.$('.banner.info')) && (await ctl()).some(c => !c.d));
+  const p2 = await b.newPage(); await p2.goto('http://127.0.0.1:4111/?intro=0&fx=off#access=' + OP); await p2.waitForSelector('.top-clock'); await p2.waitForTimeout(1500);
+  ok('#access= link signs in and strips the fragment', !(await p2.$('.banner.info')) && !p2.url().includes('access='));
+  const p3 = await b.newPage(); await p3.goto('http://127.0.0.1:4111/?intro=0&fx=off#access=stale-bad-key-0000'); await p3.waitForSelector('.top-clock'); await p3.waitForTimeout(1500);
+  ok('bad #access= falls back to viewer with visible error', !!(await p3.$('.banner.info')) && /rejected/.test(await p3.textContent('.toasts')));
+  ok('no page errors', errs.length === 0); if (errs.length) console.log(errs);
+  await b.close(); process.exit(R.every(x => x[1]) ? 0 : 1);
+})();
