@@ -1,0 +1,46 @@
+{
+  "name": "arrakis-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Arrakis Pulse — The Spice & Sand Protocol: Desert Survival and Resource Intelligence System",
+  "scripts": {
+    "dev": "concurrently -k -n API,HUD -c yellow,cyan \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:client": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "cross-env NODE_ENV=production tsx server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:secrets": "tsx scripts/check-bundle.ts",
+    "verify": "npm run typecheck && npm test && npm run build && npm run check:secrets",
+    "e2e": "node e2e/run.mjs",
+    "verify:engines": "tsx scripts/verify-engines.ts"
+  },
+  "dependencies": {
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.19.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "jsdom": "^31.3.0",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^26.1.0",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
+  }
+}
