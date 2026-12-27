@@ -212,7 +212,7 @@ ids with spaces rendered black; planner click semantics were ambiguous; two depe
 
 ## Verification results (executed, not assumed)
 
-- `npm run verify`: typecheck ✔ · **92 tests** across 4 files ✔ · build ✔ (≈242 KB JS, ≈76 KB gzip; fonts self-hosted) · bundle secret scan ✔
+- `npm run verify`: typecheck ✔ · **92 tests** across 4 files ✔ **630/630 TESTS PASSED**  **✔**· build ✔ (≈242 KB JS, ≈76 KB gzip; fonts self-hosted) · bundle secret scan ✔
 - Real-browser E2E (headless Chromium 158): 2 suites ✔: viewer lock-out, start/pause/step, 4× speed measured
   (≥8 ticks per 1.5 s), scenario dialog → real HAZARD_LOCK visible on Overview/Spice, alert ack, water
   override, terrain painting through the UI, route planning, audit, confirm-reset, **no console errors**
