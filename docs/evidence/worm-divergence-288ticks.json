@@ -1,0 +1,8 @@
+{
+ "ticks": 288,
+ "firstThreatDiff": 3,
+ "maxThreatDelta": 6,
+ "firstHarvesterDiff": -1,
+ "firstWormDiff": -1,
+ "firstExposureDiff": -1
+}
