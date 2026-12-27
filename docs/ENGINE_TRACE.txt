@@ -1,0 +1,90 @@
+## 1. Time synchronisation (one clock, all engines)
+  120 ticks: tick monotonic & contiguous violations=0; CLOCK_TICK events=120; every CLOCK_TICK consumed by []
+  final: tick 120, cycle 228, sol 4193, 2026-12-12T12:00:00.000Z
+
+## 2. Scenario -> coriolis_storm
+  SCENARIO_CHANGED consumed by [spice, sandworm, water, pathfinding, security, orchestrator]
+  before {"tick":5,"cycle":113,"sol":4192,"ts":"2026-12-11T07:15:00.000Z","mode":"NORMAL","throttle":1,"reserve":73.6,"yield":780.9,"eff":0.92,"ledger":12,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  after  {"tick":30,"cycle":138,"sol":4192,"ts":"2026-12-11T13:30:00.000Z","mode":"NORMAL","throttle":1,"reserve":69,"yield":585.7,"eff":0.69,"ledger":38,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  engines that published events after the scenario: orchestrator, security, spice, sandworm, pathfinding
+  ledger records mentioning the scenario: 1
+
+## 2. Scenario -> worm_incursion
+  SCENARIO_CHANGED consumed by [spice, sandworm, water, pathfinding, security, orchestrator]
+  before {"tick":5,"cycle":113,"sol":4192,"ts":"2026-12-11T07:15:00.000Z","mode":"NORMAL","throttle":1,"reserve":73.6,"yield":780.9,"eff":0.92,"ledger":12,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  after  {"tick":30,"cycle":138,"sol":4192,"ts":"2026-12-11T13:30:00.000Z","mode":"NORMAL","throttle":1,"reserve":75.6,"yield":566.1,"eff":0.66,"ledger":40,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  engines that published events after the scenario: orchestrator, security, sandworm, spice, pathfinding, water
+  ledger records mentioning the scenario: 1
+
+## 2. Scenario -> drought
+  SCENARIO_CHANGED consumed by [spice, sandworm, water, pathfinding, security, orchestrator]
+  before {"tick":5,"cycle":113,"sol":4192,"ts":"2026-12-11T07:15:00.000Z","mode":"NORMAL","throttle":1,"reserve":73.6,"yield":780.9,"eff":0.92,"ledger":12,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  after  {"tick":30,"cycle":138,"sol":4192,"ts":"2026-12-11T13:30:00.000Z","mode":"NORMAL","throttle":1,"reserve":67.2,"yield":780.9,"eff":0.92,"ledger":46,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  engines that published events after the scenario: orchestrator, security, sandworm, pathfinding, spice, water
+  ledger records mentioning the scenario: 1
+
+## 2. Scenario -> harvester_fault
+  SCENARIO_CHANGED consumed by [spice, sandworm, water, pathfinding, security, orchestrator]
+  before {"tick":5,"cycle":113,"sol":4192,"ts":"2026-12-11T07:15:00.000Z","mode":"NORMAL","throttle":1,"reserve":73.6,"yield":780.9,"eff":0.92,"ledger":12,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  after  {"tick":30,"cycle":138,"sol":4192,"ts":"2026-12-11T13:30:00.000Z","mode":"NORMAL","throttle":1,"reserve":74.5,"yield":683.9,"eff":0.8,"ledger":38,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  engines that published events after the scenario: orchestrator, security, sandworm, water, pathfinding, spice
+  ledger records mentioning the scenario: 1
+
+## 2. Scenario -> siphon_attack
+  SCENARIO_CHANGED consumed by [spice, sandworm, water, pathfinding, security, orchestrator]
+  before {"tick":5,"cycle":113,"sol":4192,"ts":"2026-12-11T07:15:00.000Z","mode":"NORMAL","throttle":1,"reserve":73.6,"yield":780.9,"eff":0.92,"ledger":12,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  after  {"tick":30,"cycle":138,"sol":4192,"ts":"2026-12-11T13:30:00.000Z","mode":"NORMAL","throttle":1,"reserve":74.7,"yield":780.9,"eff":0.92,"ledger":44,"intact":true,"integrity":82,"anchorOk":true,"fleetSuspended":false}
+  engines that published events after the scenario: orchestrator, security, sandworm, pathfinding, spice
+  ledger records mentioning the scenario: 6
+
+## 3. Water EMERGENCY override -> spice / fleet / hazard / dashboard
+  before {"tick":3,"cycle":111,"sol":4192,"ts":"2026-12-11T06:45:00.000Z","mode":"NORMAL","throttle":1,"reserve":73.5,"yield":780.9,"eff":0.92,"ledger":10,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  after  {"tick":5,"cycle":113,"sol":4192,"ts":"2026-12-11T07:15:00.000Z","mode":"EMERGENCY","throttle":0.32,"reserve":73.9,"yield":249.8,"eff":0.29,"ledger":16,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  chain: WATER_ALLOCATION_CHANGED#17 (water) consumed by [spice, pathfinding, security, orchestrator] -> 4 downstream events
+      spice:SPICE_THROUGHPUT_CHANGED -> [orchestrator]
+      pathfinding:FLEET_DISPATCHED -> [sandworm+security]
+      security:SECURITY_RECORDED -> [-]
+  spice limiter loss (kg/h): {"water":579.5,"hazard":22.8,"storm":0,"transport":0,"lock":0,"fault":0}; zones water-limited: 5
+  dashboard alerts now: Production at 29% of potential | Water emergency
+
+## 4. Sandworm HAZARD_LOCK_ENGAGED chain
+  lock observed: true at tick 15
+  chain: HAZARD_LOCK_ENGAGED#89 (sandworm) consumed by [spice, water, pathfinding, security, orchestrator] -> 8 downstream events
+      spice:SPICE_ZONE_STATUS_CHANGED -> [sandworm+pathfinding]
+      spice:SPICE_THROUGHPUT_CHANGED -> [orchestrator]
+      water:WATER_DEMAND_CHANGED -> [-]
+      water:WATER_ALLOCATION_CHANGED -> [spice+pathfinding+security+orchestrator]
+      pathfinding:FLEET_MISSION_ABORTED -> [security+orchestrator]
+      security:SECURITY_RECORDED -> [-]
+  subscribers: spice, water, pathfinding, security, orchestrator
+
+## 5. Security ledger captures operational events
+  ledger grew 17 -> 28; new record types: OPERATION/OPERATOR_ACTION, OPERATION/WATER_ALLOCATION, OPERATION/ROUTE_DECISION, OPERATION/HAZARD_LOCK, OPERATION/TERRAIN_EDIT, TRADE/SPICE_DELIVERY
+  OPERATION records sealed after the 4 operator commands: 10; examples: [OPERATOR_ACTION] [operator] set speed: 2x || [OPERATOR_ACTION] [operator] water allocation override: CONSERVE || [WATER_ALLOCATION] NORMAL->CONSERVE; cooling 336/448 L/h of 336 budget; Operator override: CONSERVE || [ROUTE_DECISION] TANKER-01 -> Ridge Vaporator Array (WATER_RESUPPLY); route risk 29.2, 60.8 km, priority 2.8
+  each carries refSeq (causing event) + hash/signature: true
+  distinct event types consumed by security: 7
+  (+3 ticks) fleetSuspended=true
+  TAMPER  before {"tick":13,"cycle":121,"sol":4192,"ts":"2026-12-11T09:15:00.000Z","mode":"CONSERVE","throttle":0.93,"reserve":74.2,"yield":494.2,"eff":0.58,"ledger":28,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+          during {"tick":28,"cycle":136,"sol":4192,"ts":"2026-12-11T13:00:00.000Z","mode":"CONSERVE","throttle":0.93,"reserve":100,"yield":522,"eff":0.61,"ledger":38,"intact":false,"integrity":62,"anchorOk":true,"fleetSuspended":true}
+  chain: SECURITY_TAMPER_DETECTED#99 (security) consumed by [spice, pathfinding, orchestrator] -> 0 downstream events
+  escrowSolaris while untrusted: 0
+          restore {"tick":33,"cycle":141,"sol":4192,"ts":"2026-12-11T14:15:00.000Z","mode":"CONSERVE","throttle":0.93,"reserve":100,"yield":411.4,"eff":0.48,"ledger":46,"intact":true,"integrity":97,"anchorOk":true,"fleetSuspended":false}
+  chain: SECURITY_INTEGRITY_RESTORED#166 (security) consumed by [spice, pathfinding, orchestrator] -> 6 downstream events
+      pathfinding:FLEET_DISPATCHED -> [sandworm+security]
+      security:SECURITY_RECORDED -> [-]
+
+## 6. Terrain edit on an in-flight route cell -> pathfinding
+  unit CARRYALL-01: 13-cell route; painted (8,3) as worm_zone; cells changed=1; fleet replans 0 -> 1
+  chain: TERRAIN_MODIFIED#235 (pathfinding) consumed by [pathfinding, security] -> 3 downstream events
+      pathfinding:FLEET_ROUTE_UPDATED -> [security]
+      security:SECURITY_RECORDED -> [-]
+
+## 7. Drought scenario, 200 ticks
+  t43: reserve 38.8% mode NORMAL throttle 0.97 yield 642.3 kg/h
+  t83: reserve 8.9% mode EMERGENCY throttle 0.27 yield 207.9 kg/h
+  t123: reserve 0% mode EMERGENCY throttle 0.16 yield 106.1 kg/h
+  t163: reserve 0% mode EMERGENCY throttle 0.16 yield 123.4 kg/h
+  t203: reserve 5.8% mode EMERGENCY throttle 0.16 yield 106.1 kg/h
+  last allocation chain: WATER_ALLOCATION_CHANGED#864 (water) consumed by [spice, pathfinding, security, orchestrator] -> 2 downstream events
+      spice:SPICE_THROUGHPUT_CHANGED -> [orchestrator]
+      security:SECURITY_RECORDED -> [-]
