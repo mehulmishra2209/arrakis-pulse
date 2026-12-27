@@ -1,0 +1,5 @@
+# Local-only acquisition tooling for official ERA5 data from the Copernicus Climate Data Store (CDS).
+# Not needed to run, test or build the application.
+cdsapi>=0.7.2
+xarray>=2024.1
+h5netcdf>=1.3
