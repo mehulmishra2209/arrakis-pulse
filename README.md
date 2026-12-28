@@ -3,7 +3,7 @@
 **A five-engine command centre for managing scarce resources and predicting threats on a desert planet.**
 Built for **Dunesday 2026**, Track 2 (resource management and prediction system).
 
-**Team Shastra** · developed by **Mehul Mishra** · **Amrita Vishwa Vidyapeetham** · Dunesday 2026 hosted by **Indira Gandhi Delhi Technical University for Women (IGDTUW), New Delhi**
+**Team Shastra** · developed by **Mehul Mishra** · **Amrita Vishwa Vidyapeetham, Chennai** · Dunesday 2026 hosted by **Indira Gandhi Delhi Technical University for Women (IGDTUW), New Delhi**
 
 | | |
 |---|---|
@@ -199,7 +199,7 @@ Results recorded for the final build: 630 unit and integration tests passing in 
 |---|---|
 | **Developer** | Mehul Mishra |
 | **Team** | Team Shastra |
-| **College** | Amrita Vishwa Vidyapeetham |
+| **College** | Amrita Vishwa Vidyapeetham, Chennai |
 | **Event** | Dunesday 2026 |
 | **Hosted by** | Indira Gandhi Delhi Technical University for Women (IGDTUW), New Delhi |
 | **Track** | Track 2: Arrakis Pulse, The Spice & Sand Protocol |
