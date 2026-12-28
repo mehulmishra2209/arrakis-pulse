@@ -232,3 +232,11 @@ ids with spaces rendered black; planner click semantics were ambiguous; two depe
   input were not tested. No automated visual-regression tests. Cinematic scenery is procedural SVG/canvas
   (no photographic assets); the star field and storm run at ≈30 fps and pause when hidden.
 - `npm run e2e` needs a Chrome binary and is not part of `npm test`.
+
+## 🎥 Project Demonstration
+
+Watch the working Arrakis Pulse prototype demonstration:
+
+[▶ Watch the Arrakis Pulse Demo](https://drive.google.com/file/d/1n4wOBSWdl29mwEXtJS8Ghxrb4KWGSOwY/view?usp=drive_link)
+
+The demonstration showcases the interactive simulation, command interface, environmental events, resource intelligence engines, and system activity.
