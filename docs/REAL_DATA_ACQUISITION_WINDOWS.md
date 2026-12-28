@@ -1,5 +1,7 @@
 # Real-data acquisition on Windows (PowerShell)
 
+> **Optional tooling, not part of the simulated-data prototype.** The ARRAKIS PULSE demo runs on simulated data only. This document describes optional real-data acquisition work that is not used by the demo. No real ERA5 or Copernicus data is shipped in this repository, and the status notes below say what has and has not been verified.
+
 Status of this workflow: **written and unit-tested offline on synthetic inputs only. It has never been run against the real Copernicus servers**, so the first run is also a test of the scripts. If a step fails, send me the printed error text (it never contains your key). Real-data validation is **not** complete until the files you produce have been uploaded, inspected and used by the engines.
 
 Nothing in this guide asks you to paste a key into chat or into the repository.

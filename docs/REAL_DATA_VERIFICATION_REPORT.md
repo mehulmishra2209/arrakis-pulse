@@ -1,5 +1,7 @@
 # Real-data acquisition: verification report
 
+> **Optional tooling, not part of the simulated-data prototype.** The ARRAKIS PULSE demo runs on simulated data only. This document describes optional real-data acquisition work that is not used by the demo. No real ERA5 or Copernicus data is shipped in this repository, and the status notes below say what has and has not been verified.
+
 ## Status
 - **IMPLEMENTED:** official CDS ERA5 downloader and extractor (`h5netcdf` backend), TypeScript converter and builder, ranged Copernicus DEM read, provenance labelling in `data:verify`, Windows guide, offline tests.
 - **PENDING:** live provider retrieval and independent verification. No real ERA5 or Copernicus file has been downloaded, validated or used by the engines. The author's Windows run reached configuration check and plan generation only; live acquisition is not verified.

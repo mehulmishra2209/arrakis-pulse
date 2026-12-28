@@ -6,3 +6,13 @@ data/
 !.env.example
 e2e/out/
 *.log
+.cache/
+
+# Real-data acquisition: credentials, raw downloads and local tooling must never be committed
+.cdsapirc
+*.cdsapirc
+.venv-cds/
+*.nc
+*.grib
+upload-bundle/
+__pycache__/

@@ -1,5 +1,7 @@
 # Real dataset catalog
 
+> **Optional tooling, not part of the simulated-data prototype.** The ARRAKIS PULSE demo runs on simulated data only. This document describes optional real-data acquisition work that is not used by the demo. No real ERA5 or Copernicus data is shipped in this repository, and the status notes below say what has and has not been verified.
+
 ## Status: real data has NOT been downloaded or verified yet
 The build sandbox cannot reach the provider. `datasets/` is empty. The only data exercised in tests is a labelled **synthetic fixture** (`tests/fixtures/environment/synthetic-fixture-7d.json`, formula-generated, "NOT REAL OBSERVATIONS"). Run `npm run data:fetch` on a machine with internet, then `npm run data:verify`.
 

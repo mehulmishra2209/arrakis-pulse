@@ -34,15 +34,15 @@ All figures below are measured by executing the real engines in this repository 
 - ✅ **[C]** Previously-missing link now active: Security → Spice — yieldKgHr: 763.2 → 36.3 (ledger tamper (red-team))
 - ✅ **[C]** Previously-missing link now active: Spice → Sandworm — threatIndex: 49 → 46 (optimiser rebalance (14 crawlers, 700 L/h))
 - ✅ **[C]** Previously-missing link now active: Routes → Sandworm — threatIndex: 49 → 46 (stop auto-dispatch)
-- ✅ **[D]** Every API path the UI calls exists on the server (30 paths)
+- ✅ **[D]** Every API path the UI calls exists on the server (31 paths)
 - ✅ **[D]** SSE stream delivers an initial snapshot on connect
 - ✅ **[D]** GET /api/state equals the streamed snapshot (same rev) — rev 1
 - ✅ **[D]** Command response state is reflected on the stream with rev ≥ response rev — response rev 2
-- ✅ **[D]** Server clock drives the stream at 4× (≥ 6 ticks in 0.9 s at 100 ms base) — 32 distinct ticks
-- ✅ **[D]** Streamed revisions are strictly monotonic (clients can drop stale responses) — 34 snapshots
+- ✅ **[D]** Server clock drives the stream at 4× (≥ 6 ticks in 0.9 s at 100 ms base) — 34 distinct ticks
+- ✅ **[D]** Streamed revisions are strictly monotonic (clients can drop stale responses) — 36 snapshots
 - ✅ **[D]** A scenario command changes engine state that the UI-facing snapshot exposes (scenario + sealed ledger record)
 - ✅ **[D]** Pause is honoured by the stream (no further ticks)
-- ✅ **[D]** All 24 mutating routes reject unauthenticated callers (401)
+- ✅ **[D]** All 25 mutating routes reject unauthenticated callers (401)
 - ✅ **[D]** Read-only computations (route solve, optimiser preview) work without a key
 
 ## A. Each engine executes independently
@@ -164,7 +164,7 @@ Evidence (control → perturbed):
 
 ## D. Frontend ↔ backend
 
-- UI-referenced API paths: **30** · all resolve to a server route: ✅ · server routes not used by the UI (API-only): `GET /api/health`, `GET /api/state`, `GET /api/pathfinding/grid`
+- UI-referenced API paths: **31** · all resolve to a server route: ✅ · server routes not used by the UI (API-only): `GET /api/health`, `GET /api/state`, `GET /api/pathfinding/grid`
 
-- Server snapshots observed: **81** · revisions monotonic · command → state round-trips verified · 24 mutating routes enforce auth.
+- Server snapshots observed: **84** · revisions monotonic · command → state round-trips verified · 25 mutating routes enforce auth.
 - The browser-level behaviour (clicks → requests → rendered state) is covered separately by `npm run e2e` and `tests/frontend.test.tsx`.

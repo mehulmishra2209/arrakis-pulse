@@ -1,5 +1,7 @@
 # Hybrid real + simulated data: architecture (Water pilot)
 
+> **Optional tooling, not part of the simulated-data prototype.** The ARRAKIS PULSE demo runs on simulated data only. This document describes optional real-data acquisition work that is not used by the demo. No real ERA5 or Copernicus data is shipped in this repository, and the status notes below say what has and has not been verified.
+
 Status: Phase 0 audit approved on 2026-12-17. **Only the Water engine is integrated.** Hazard, Pathfinding, Spice and Security are not yet.
 
 ## Decisions taken (from the approval)
