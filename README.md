@@ -8,7 +8,7 @@ Built for **Dunesday 2026**, Track 2 (resource management and prediction system)
 | | |
 |---|---|
 | **Demo video** | https://drive.google.com/file/d/1n4wOBSWdl29mwEXtJS8Ghxrb4KWGSOwY/view?usp=drive_link |
-| **Presentation** | [View the deck]docs/presentation/ARRAKIS-PULSE-DUNESDAY 2026 Team Shastra-PPT-final (1).pptx |
+| **Presentation** | [View the deck] docs/presentation/ARRAKIS-PULSE-DUNESDAY 2026 Team Shastra-PPT-final (1).pptx |
 | **Live deployment** | Not hosted. Run it locally with the steps under [Installation](#installation). |
 
 > **Simulated data notice.** This prototype runs entirely on simulated data. Spice output, sandworms, water, fleets and the ledger
